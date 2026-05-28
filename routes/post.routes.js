@@ -3,6 +3,6 @@ const router = new Router();
 const postController = require('../controller/post.controller.js');
 
 router.post('/post', postController.createPost);
-router.get('/post', postController.getPosts);
+router.get('/post', postController.getPostByUser);
 
 module.exports = router;

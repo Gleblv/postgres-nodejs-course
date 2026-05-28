@@ -9,8 +9,10 @@ class PostController {
         res.json(newPost.rows[0]);
     }
 
-    async getPosts(req, res) {
-        const posts = await db.query('SELECT * from post');
+    async getPostByUser(req, res) {
+        const id = req.query.id;
+
+        const posts = await db.query('SELECT * FROM post WHERE user_id = $1', [id]);
 
         res.json(posts.rows);
     }
